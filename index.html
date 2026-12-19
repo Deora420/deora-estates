@@ -95,6 +95,47 @@ nav .btn{margin-left:0;flex:none;min-height:46px;height:46px;padding:0 24px;font
   .eyebrow{font-size:11px;letter-spacing:.3em;line-height:1.6}
   .fl{padding-bottom:110px}
 }
+
+/* ===== V9 nav options + card/badge overlay fix ===== */
+nav{gap:14px}
+.navlinks{display:flex;align-items:center;justify-content:center;gap:4px;flex:1 1 auto;min-width:0}
+.navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border-radius:999px;font:600 11.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:rgba(236,230,218,.78);white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.navlinks a:hover,.navlinks a:focus-visible{color:#ffe9c4;background:linear-gradient(145deg,rgba(255,217,166,.18),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.panel{flex:0 1 560px;width:100%;max-width:560px}
+#f0 .panel{flex-basis:780px;max-width:780px}
+/* cards: heading + badge in normal flow, badge wraps below, never overlays */
+.mk{gap:10px}
+.mk>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:8px;width:100%;margin-top:0;padding:18px}
+.mk h3{flex:1 1 55%;min-width:0;line-height:1.15;overflow-wrap:break-word}
+.mk em{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center;line-height:1.35;padding:6px 11px}
+.mk p{flex:1 1 100%;font-size:14.5px;line-height:1.65}
+.tag,.sample{display:inline-flex;align-items:center;max-width:100%;white-space:normal;line-height:1.4;margin:0 8px 12px 0;vertical-align:top}
+.sample{margin-left:0}
+.facts div{min-width:0}
+@media(max-width:900px){
+  nav{flex-wrap:wrap;height:auto;min-height:62px;border-radius:28px;padding:10px 10px 8px 18px;row-gap:2px}
+  nav>a:first-child{order:1}
+  nav .btn{order:2;margin-left:auto}
+  .navlinks{order:3;flex:1 1 100%;justify-content:space-between;gap:2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.10);margin-top:6px}
+  .navlinks a{flex:1 1 0;min-height:42px;padding:10px 2px;font-size:10.5px;letter-spacing:.08em}
+  .fl{padding:158px 12px 110px}
+  #f0{padding-top:158px}
+  .panel{flex:1 1 100%;max-width:100%;padding:22px 20px}
+  section[id]{scroll-margin-top:150px}
+  .mk>div{flex-direction:column;align-items:flex-start;padding:18px}
+  .mk h3{flex:none;width:100%;font-size:26px}
+  .mk em{flex:none;align-self:flex-start}
+  .mk p{flex:none;width:100%;font-size:15px}
+  .facts{grid-template-columns:1fr}
+  .facts b{white-space:normal}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:8px}
+  .price{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .navlinks a{font-size:9.5px;letter-spacing:.04em}
+  nav .btn{padding:0 14px;font-size:10px}
+}
 </style>
 <link rel="canonical" href="https://deora420.github.io/deora-estates/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Deora & Co. Exclusive Estates","description":"Private property desk for Indian families and investors: Dubai today, Mumbai and Delhi NCR opening soon. Buyer-introduction desk; sales completed by licensed brokerages and developers.","url":"https://deora420.github.io/deora-estates/","email":"devanshudeora077@gmail.com","telephone":"+91-99905-85926","areaServed":["Dubai","Mumbai","Delhi NCR","United States"]}</script>
@@ -107,7 +148,13 @@ nav .btn{margin-left:0;flex:none;min-height:46px;height:46px;padding:0 24px;font
 
 <nav>
   <a href="#f0" aria-label="Deora & Co. home"><img src="https://cdn.jsdelivr.net/gh/deoradev/Deora-Co.@ebcab7216172d0b93a54832986cf58f58eae4d74/logo.png" alt="Deora & Co."></a>
-  <span class="tagline">Exclusive Estates · We connect people</span>
+  <div class="navlinks" aria-label="Sections">
+    <a href="#f3">Collection</a>
+    <a href="#f2">Cities</a>
+    <a href="#f14">Connect</a>
+    <a href="#f13">Partner</a>
+    <a href="#f16">Enquiry</a>
+  </div>
   <a class="btn" href="https://wa.me/919990585926?text=Hi%20Deora%20%26%20Co.%2C%20I%27d%20like%20a%20private%20consultation.">Private enquiry</a>
 </nav>
 <div id="chip"><b id="chipN">G</b><span id="chipT">Lobby</span></div>
@@ -128,12 +175,12 @@ const PROJ=[
  {n:"Lotus at Creek Beach",d:"Emaar Properties · Dubai",loc:"Creek Beach, Dubai Creek Harbour",u:"1–3 BR apartments, four towers",h:"Completed 2025",pp:"Resale: price and terms set by the seller",p:"AED 1.4M",tag:"Ready · resale",x:"Private beach access and Downtown skyline views. Developer stock is sold; resale units are sourced through licensed partners on request."}
 ];
 const F=[];
-F.push({k:"G",t:"Lobby",html:`<div class="panel"><div class="eyebrow">Deora &amp; Co. · Exclusive Estates</div><h1>We find you your <i>dream house.</i></h1><p>Deora & Co. Exclusive Estates is a private property desk for families, investors and partners — <b>at the best price we can open for you.</b> Dubai is live. Mumbai and Delhi NCR are opening. Our US stale-listing research desk works only through licensed local partners. <b>We connect people, across the whole world.</b> Scroll, and rise with us floor by floor.</p><div class="row"><a class="btn" href="#f3">See sample projects</a><a class="btn ghost" href="#f16">US research desk</a><a class="btn ghost" href="${WA("Hi Deora & Co., I'd like a private consultation.")}">Book a private consultation</a></div><div class="cue">Scroll to rise</div></div>`});
+F.push({k:"G",t:"Lobby",html:`<div class="panel"><div class="eyebrow">Deora &amp; Co. · Exclusive Estates</div><h1>We find you your <i>dream house.</i></h1><p>Deora & Co. Exclusive Estates is a private property desk for families, investors and partners — <b>at the best price we can open for you.</b> Dubai is live. Mumbai and Delhi NCR are opening. Our US stale-listing research desk works only through licensed local partners. <b>We connect people, across the whole world.</b> Scroll, and rise with us floor by floor.</p><div class="row"><a class="btn" href="#f3">See sample projects</a><a class="btn ghost" href="#f17">US research desk</a><a class="btn ghost" href="${WA("Hi Deora & Co., I'd like a private consultation.")}">Book a private consultation</a></div><div class="cue">Scroll to rise</div></div>`});
 F.push({k:"1",t:"The house",html:`<div class="panel"><div class="lvl">Floor <i>01</i> The house</div><h2>One desk. Every detail, handled.</h2><p>We find the right home or investment for each client, then take care of everything between the first call and the keys: shortlisting, paperwork, payments, handover.</p><p>Every project comes from established developers. In Dubai we work through RERA-licensed brokerages. You get one point of contact who speaks your language, works your hours, and answers on WhatsApp.</p></div>`});
 F.push({k:"2",t:"Our cities",html:`<div class="panel"><div class="lvl">Floor <i>02</i> Our cities</div><h2>Three skylines, one standard.</h2><div class="mk">
 <div><h3>Dubai</h3><em class="live">Live now</em><p>Off-plan launches and ready resale across Emaar South, Business Bay, Creek Harbour and Dubai South.</p></div>
 <div><h3>Mumbai</h3><em>Opening soon</em><p>Worli, Sewri, the Navi Mumbai airport belt and Thane. See floor 09.</p></div>
-<div><h3>Delhi NCR</h3><em>Opening soon</em><p>Dwarka Expressway, Golf Course Road, the Noida Expressway and the Jewar airport belt. See floor 10.</p></div></div>
+<div><h3>Delhi NCR</h3><em>Opening soon</em><p>Dwarka Expressway, Golf Course Road, the Noida Expressway and the Jewar airport belt. See floor 10.</p></div>
 <div><h3>United States</h3><em>Research desk</em><p>Stale-listing research (150–200+ days) for buyers and licensed agents. Transactions only through licensed local partners. See the research floor near the top.</p></div></div><div class="row"><a class="btn ghost" href="${WA("Hi Deora & Co., please add me to the Mumbai / Delhi NCR early list.")}">Join the early list for Mumbai and NCR</a></div></div>`});
 PROJ.forEach((o,i)=>F.push({k:String(i+3),t:o.n,html:`<div class="panel proj"><div class="lvl">Floor <i>${String(i+3).padStart(2,"0")}</i> Sample projects, ${i+1} of 6</div><span class="tag">${o.tag}</span><span class="sample">Sample · partner inventory on request</span><div class="dev">${o.d}</div><h2>${o.n}</h2><p>${o.x}</p><dl><dt>Location</dt><dd>${o.loc}</dd><dt>Homes</dt><dd>${o.u}</dd><dt>Handover</dt><dd>${o.h}</dd><dt>Payment</dt><dd>${o.pp}</dd></dl><div class="price"><span>Starting from</span><b>${o.p}</b></div><div class="row"><a class="btn" href="${WA("Hi Deora & Co., I'm interested in a home like "+o.n+". Please share current partner inventory and prices.")}">Ask for current inventory on WhatsApp</a></div>${i==5?'<p class="note">Prices, handover dates and payment plans as published for each project in late 2026. We confirm the live price list before any booking.</p>':""}</div>`}));
 const COR=[
@@ -166,7 +213,7 @@ F.push({k:"13",t:"Partners",html:`<div class="panel"><div class="lvl">Floor <i>1
 <p><b>For US agents and brokerages:</b> stale inventory needs a new story, not a price cut alone. We produce cinematic listing films, AI enquiry follow-up, and researched stale-listing packs as flat-fee marketing services — you remain broker of record, every transaction stays with licensed professionals, and no commission is shared with an unlicensed party.</p>
 <div class="row"><a class="btn" href="mailto:devanshudeora077@gmail.com?subject=Partnership%20with%20Deora%20%26%20Co.%20Exclusive%20Estates">Partner with us</a><a class="btn ghost" href="${WA("Hi Deora & Co., I am a licensed agent/brokerage interested in partnering.")}">WhatsApp the partner desk</a></div><p class="plain">devanshudeora077@gmail.com</p></div>`});
 
-F.push({k:"13B",t:"We connect people",html:`<div class="panel"><div class="lvl">Floor <i>13B</i> We connect people</div><h2>One desk. <i>The whole world, connected.</i></h2><p>Buyers looking for a dream house. Sellers who need the right family. Agents, developers and investors who need qualified people on the other side. Creators and businesses who need doors opened in a new city or a new country.</p><p><b>We connect people</b> — across Dubai, Mumbai, Delhi NCR, the United States and wherever our partners stand — personally, privately, and at the best price we can open for you.</p><div class="row"><a class="btn" href="${WA("Hi Deora & Co., please connect me. I am looking for my dream house / a buyer / a partner.")}">Connect me</a><a class="btn ghost" href="#f17">Private enquiry</a></div></div>`});
+F.push({k:"13B",t:"We connect people",html:`<div class="panel"><div class="lvl">Floor <i>13B</i> We connect people</div><h2>One desk. <i>The whole world, connected.</i></h2><p>Buyers looking for a dream house. Sellers who need the right family. Agents, developers and investors who need qualified people on the other side. Creators and businesses who need doors opened in a new city or a new country.</p><p><b>We connect people</b> — across Dubai, Mumbai, Delhi NCR, the United States and wherever our partners stand — personally, privately, and at the best price we can open for you.</p><div class="row"><a class="btn" href="${WA("Hi Deora & Co., please connect me. I am looking for my dream house / a buyer / a partner.")}">Connect me</a><a class="btn ghost" href="#f16">Private enquiry</a></div></div>`});
 F.push({k:"14",t:"The machine behind the desk",html:`<div class="panel"><div class="lvl">Floor <i>14</i> The founder &amp; the machine</div><h2>One desk, backed by a media, AI and hospitality machine.</h2><p>Founded by <b>Devanshu Deora</b>. Partners do not just get introductions — they get the unfair advantage of everything built around this desk, each brand separate, each doing what it does best.</p><div class="mk">
 <div><h3>Project films</h3><em>DASVORA AI</em><p>Cinematic films and ads that stop the scroll, from ₹24,999 / $499 — made in-house for every address we represent.</p></div>
 <div><h3>AI enquiry desk</h3><em>WhatsApp AI</em><p>Every enquiry answered and qualified in seconds, day and night, then handed to a human. AI qualifies. Human closes.</p></div>
